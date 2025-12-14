@@ -1,0 +1,23 @@
+.app-header {
+	background-color: $clr2;
+	padding-block: 10px;
+
+	nav {
+		font-size: 0.8em;
+		padding: 5px;
+	}
+
+	nav a:first-child {
+		margin-right: 30px;
+	}
+
+	nav a:not(:first-child) {
+		padding: 0 5px;
+		margin: 10px;
+	}
+
+	a.active {
+		color: $clr3;
+		font-weight: bold;
+	}
+}

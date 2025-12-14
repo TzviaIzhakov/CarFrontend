@@ -1,0 +1,87 @@
+$toast-bg: #143787; // רקע כהה
+$toast-text: #f9fafb; // טקסט בהיר
+$toast-success: #22c55e; // ירוק
+$toast-error: #f97373; // אדום
+$toast-shadow: 0 12px 30px rgba(158, 180, 231, 0.4);
+
+.user-msg {
+	position: fixed;
+	z-index: 1000;
+	top: 1.5rem;
+	left: 50%;
+	transform: translateX(-50%);
+
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+
+	padding: 0.55rem 1.1rem;
+	min-width: 220px;
+	max-width: min(90vw, 420px);
+
+	background-color: $toast-bg;
+	color: $toast-text;
+	box-shadow: $toast-shadow;
+	border-radius: 999px; // צורה עגולה כזו
+	font-size: rem(14px);
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+
+	animation: fade-in-down 0.25s ease-out;
+
+	.check-icon,
+	.x-icon {
+		font-size: rem(18px);
+	}
+
+	&.success {
+		.check-icon {
+			color: $toast-success;
+		}
+	}
+
+	&.error {
+		border-inline-start: 4px solid $toast-error;
+
+		.x-icon {
+			color: $toast-error;
+		}
+	}
+
+	.btn.close {
+		// לדרוס סטיילים גלובליים של .btn
+		all: unset;
+		cursor: pointer;
+		margin-inline-start: auto;
+
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+
+		padding: 0.1rem;
+		color: lighten($toast-text, 10%);
+
+		&:hover {
+			color: $toast-text;
+			transform: scale(1.05);
+		}
+	}
+
+	@include for-mobile-layout {
+		font-size: rem(13px);
+		padding: 0.45rem 0.9rem;
+		max-width: 95vw;
+	}
+}
+
+@keyframes fade-in-down {
+	0% {
+		opacity: 0;
+		transform: translateX(-50%) translateY(-10px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateX(-50%) translateY(0);
+	}
+}

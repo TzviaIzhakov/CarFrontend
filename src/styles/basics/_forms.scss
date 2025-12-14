@@ -1,0 +1,192 @@
+.form-card {
+	max-width: em(420px);
+	margin: 0 auto;
+	padding: 2rem 2.25rem;
+	background-color: #ffffff;
+	border-radius: 1rem;
+	box-shadow: 0 rem(18px) rem(40px) rgba(15, 23, 42, 0.12);
+
+	.form-title {
+		font-size: 1.35rem;
+		font-weight: 600;
+		margin-bottom: 1.5rem;
+		color: #111827;
+	}
+
+	.form-subtitle {
+		font-size: 0.85rem;
+		color: #6b7280;
+		margin-bottom: 1rem;
+	}
+}
+
+// טופס גנרי
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+
+	// שדה אחד
+	&-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	// לייבל גנרי
+	&-label {
+		font-size: 0.8rem;
+		font-weight: 500;
+		color: #6b7280; // אפור-טקסט כמו שביקשת
+	}
+
+	// אינפוט / סלקט / טקסטאריה
+	&-control {
+		width: 100%;
+		padding: 0.7rem 0.85rem;
+		border-radius: 8px;
+		border: 1px solid #d1d5db;
+		font-size: 0.9rem;
+		outline: none;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+		background-color: #f9fafb;
+
+		&::placeholder {
+			color: #9ca3af;
+		}
+
+		&:focus {
+			border-color: #2563eb;
+			box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25);
+			background-color: #ffffff;
+		}
+	}
+
+	// לטקסטאריה – אותו עיצוב, רק קצת גבוהה
+	&-control--textarea {
+		min-height: em(80px);
+		resize: vertical;
+	}
+
+	// צ'קבוקס / רדיו
+	&-checkbox {
+		margin-top: 0.25rem;
+		font-size: 0.85rem;
+		color: #4b5563;
+
+		label {
+			display: flex;
+			align-items: center;
+			gap: 0.45rem;
+			cursor: pointer;
+		}
+
+		input[type='checkbox'],
+		input[type='radio'] {
+			width: em(14px);
+			height: em(14px);
+		}
+	}
+
+	// אזור כפתורים
+	&-actions {
+		margin-top: 0.75rem;
+	}
+
+	// טקסט קטן מתחת לטופס (אופציונלי)
+	&-footer {
+		margin-top: 0.75rem;
+		font-size: 0.8rem;
+		color: #6b7280;
+		text-align: center;
+	}
+}
+
+// כפתורים גנריים
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: none;
+	border-radius: rem(8px);
+	padding: 0.7rem 1rem;
+	font-size: 0.95rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+
+	&--block {
+		width: 100%;
+	}
+}
+
+.btn-primary {
+	background-color: #2563eb;
+	color: #ffffff;
+
+	&:hover {
+		background-color: #1d4ed8;
+		box-shadow: 0 rem(10px) rem(20px) rgba(37, 99, 235, 0.35);
+	}
+
+	&:active {
+		transform: translateY(1px);
+		box-shadow: 0 rem(4px) rem(10px) rgba(37, 99, 235, 0.3);
+	}
+}
+
+// <div className="form-card">
+//   <h2 className="form-title">New Monitoring Entry</h2>
+
+//   <form className="form">
+//     <div className="form-field">
+//       <label className="form-label" htmlFor="name">
+//         Monitor name
+//       </label>
+//       <input
+//         id="name"
+//         className="form-control"
+//         type="text"
+//         placeholder="Enter monitor name"
+//       />
+//     </div>
+
+//     <div className="form-field">
+//       <label className="form-label" htmlFor="service">
+//         Service
+//       </label>
+//       <input
+//         id="service"
+//         className="form-control"
+//         type="text"
+//         placeholder="Enter service name"
+//       />
+//     </div>
+
+//     <div className="form-field">
+//       <label className="form-label" htmlFor="notes">
+//         Notes
+//       </label>
+//       <textarea
+//         id="notes"
+//         className="form-control form-control--textarea"
+//         placeholder="Optional notes..."
+//       />
+//     </div>
+
+//     <div className="form-checkbox">
+//       <label>
+//         <input type="checkbox" />
+//         Mark as critical event
+//       </label>
+//     </div>
+
+//     <div className="form-actions">
+//       <button type="submit" className="btn btn-primary btn--block">
+//         Save
+//       </button>
+//     </div>
+
+//     <p className="form-footer">This entry will be added to the table.</p>
+//   </form>
+// </div>

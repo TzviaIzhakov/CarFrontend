@@ -1,0 +1,162 @@
+// Font Sizes
+.fs12 {
+	font-size: rem(12px);
+}
+.fs14 {
+	font-size: rem(14px);
+}
+.fs18 {
+	font-size: rem(18px);
+}
+.fs20 {
+	font-size: rem(20px);
+}
+.fs24 {
+	font-size: rem(24px);
+}
+.fs28 {
+	font-size: rem(28px);
+}
+.fs30 {
+	font-size: rem(30px);
+}
+
+// flex helpers
+
+.flex {
+	display: flex;
+
+	> .full {
+		flex: 1;
+	}
+
+	&.row {
+		flex-direction: row;
+	}
+
+	&.row-reverse {
+		flex-direction: row-reverse;
+	}
+
+	&.column {
+		flex-direction: column;
+	}
+
+	&.column-reverse {
+		flex-direction: column-reverse;
+	}
+
+	&.justify-start {
+		justify-content: flex-start;
+	}
+
+	&.justify-center {
+		justify-content: center;
+	}
+
+	&.justify-end {
+		justify-content: flex-end;
+	}
+
+	&.justify-between {
+		justify-content: space-between;
+	}
+
+	&.justify-around {
+		justify-content: space-around;
+	}
+
+	&.justify-evenly {
+		justify-content: space-evenly;
+	}
+
+	// יישור אנכי (cross axis)
+	&.align-start {
+		align-items: flex-start;
+	}
+
+	&.align-center {
+		align-items: center;
+	}
+
+	&.align-end {
+		align-items: flex-end;
+	}
+
+	&.align-stretch {
+		align-items: stretch;
+	}
+
+	// שילובים נפוצים
+	&.center {
+		justify-content: center;
+		align-items: center;
+	}
+
+	&.between-center {
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	// עטיפה
+	&.wrap {
+		flex-wrap: wrap;
+	}
+
+	&.nowrap {
+		flex-wrap: nowrap;
+	}
+
+	&.gap-4 {
+		gap: 4px;
+	}
+
+	&.gap-8 {
+		gap: 8px;
+	}
+
+	&.gap-16 {
+		gap: 16px;
+	}
+}
+
+// Media helpers
+
+.square-ratio {
+	@include aspect-ratio(1, 1);
+}
+.video-ratio {
+	@include aspect-ratio(16, 9);
+}
+.portrait-ratio {
+	@include aspect-ratio(9, 16);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: max-content;
+	border: none;
+	border-radius: 8px;
+	padding: 0.7rem 1rem;
+	font-size: 0.95rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+}
+
+.btn-primary {
+	background-color: #2563eb; // כחול ניטור
+	color: #ffffff;
+
+	&:hover {
+		background-color: #1d4ed8;
+		box-shadow: 0 10px 20px rgba(37, 99, 235, 0.35);
+	}
+
+	&:active {
+		transform: translateY(1px);
+		box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+	}
+}
