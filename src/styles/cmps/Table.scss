@@ -1,10 +1,21 @@
 .table-wrapper {
 	padding: 1.5rem;
-	background: #f3f6ff; // רקע עדין מסביב לטבלה
+	background: #f3f6ff;
 	border-radius: 16px;
+	overflow-x: auto;
+	overflow-y: visible;
+	&::-webkit-scrollbar {
+		height: rem(6px);
+	}
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	&::-webkit-scrollbar-thumb {
+		border-radius: 999px;
+		background: #cbd5f5;
+	}
 }
 
-// טבלה גנרית
 .table {
 	width: 100%;
 	border-collapse: collapse;
@@ -12,7 +23,7 @@
 	font-family: inherit;
 	box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
 	border-radius: 16px;
-	overflow: hidden; // כדי שה-radius יפעל גם על ה-thead
+	overflow: hidden;
 
 	thead {
 		background: #f9fbff;
@@ -37,7 +48,7 @@
 			transition: background-color 0.15s ease;
 
 			&:nth-child(even) {
-				background-color: #f7f9ff; // פסים לסירוגין
+				background-color: #f7f9ff;
 			}
 
 			&:hover {
@@ -59,7 +70,6 @@
 	}
 }
 
-// לינקים בתוך טבלאות (למשל מזהה רשומה)
 .table-link {
 	color: #2563eb;
 	font-weight: 600;
@@ -67,38 +77,5 @@
 
 	&:hover {
 		text-decoration: underline;
-	}
-}
-
-// תגית מצב גנרית
-.tag {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	padding: 0.25rem 0.9rem;
-	border-radius: 999px;
-	font-size: 0.75rem;
-	font-weight: 600;
-	letter-spacing: 0.04em;
-	white-space: nowrap;
-
-	&--success {
-		background-color: #d1fae5;
-		color: #047857;
-	}
-
-	&--warning {
-		background-color: #fef3c7;
-		color: #92400e;
-	}
-
-	&--danger {
-		background-color: #fee2e2;
-		color: #b91c1c;
-	}
-
-	&--neutral {
-		background-color: #e5e7eb;
-		color: #374151;
 	}
 }

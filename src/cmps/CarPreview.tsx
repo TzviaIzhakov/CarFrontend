@@ -3,32 +3,30 @@ import { Link } from 'react-router-dom';
 
 type CarPreviewProps = {
 	car: Car;
-	onRemoveCar: (id: string) => void;
+	onRemoveCar?: (id: string) => void;
 };
 export const CarPreview = ({ car, onRemoveCar }: CarPreviewProps) => {
 	return (
-		<li className='car-preview flex column justify-between' key={car._id}>
-			<h4>{car.carName}</h4>
-			<p>
-				Acceleration <span>${car.acceleration}</span>
-			</p>
-
-			<div
-				className='btns-container flex justify-between {
-'
-			>
-				<button
-					onClick={() => {
-						onRemoveCar(car._id);
-					}}
-					className='btn-remove'
-				>
-					x
-				</button>
-				<Link to={`/car/add/${car._id}`} className='link'>
-					Edit
+		<>
+			<td>
+				<Link to={`/car/${car._id}`} className='table-link'>
+					{car.carName}
 				</Link>
-			</div>
-		</li>
+			</td>
+			<td>{car.efficiency}</td>
+			<td>{car.fastCharge || 0}</td>
+			<td>{car.price || 0}</td>
+			<td>{car.range}</td>
+			<td>{car.topSpeed}</td>
+			<td>{car.acceleration}</td>
+			{onRemoveCar && (
+				<td className='flex gap-4'>
+					<button onClick={() => onRemoveCar?.(car._id)}>Delete</button>
+					<Link to={`/car/add/${car._id}`} className='link'>
+						Edit
+					</Link>
+				</td>
+			)}
+		</>
 	);
 };
