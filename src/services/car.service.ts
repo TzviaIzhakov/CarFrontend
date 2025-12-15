@@ -73,6 +73,16 @@ const getFirstCars = async (filterBy: { cars: 10 }): Promise<CarChartPoint[]> =>
 	}
 };
 
+const getCarStatistics = async (filter: { carsNumber: number; topSpeed: number }): Promise<Car[]> => {
+	try {
+		const cars: Car[] = await httpService.get<Car[], { carsNumber: number; topSpeed: number }>('car/statistics', filter);
+		return cars;
+	} catch (error) {
+		console.log('Cannot get car statistics', error);
+		throw error;
+	}
+};
+
 export const carService = {
 	query,
 	getById,
@@ -81,6 +91,7 @@ export const carService = {
 	getEmptyCar,
 	getDefaultFilter,
 	getFirstCars,
+	getCarStatistics,
 };
 
 // TEST DATA

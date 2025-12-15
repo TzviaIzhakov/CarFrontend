@@ -7,6 +7,7 @@ import { useAppSelector } from './useAppSelector';
 
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service';
 import { addCar, loadCars, removeCar, removeCarOptimistic, updateCar, setFilterBy } from '../store/car.actions';
+import { carService } from '../services/car.service';
 
 interface UseCarsResult {
 	cars: Car[];
@@ -17,6 +18,7 @@ interface UseCarsResult {
 	setFilterBy: (globalFilter: CarFilterBy) => void;
 	onRemoveCarOptimistic: (id: string) => Promise<void>;
 	isLoading: boolean;
+	getCarStatistics: () => Promise<Car[]>;
 }
 
 export const useCars = (): UseCarsResult => {
@@ -82,6 +84,21 @@ export const useCars = (): UseCarsResult => {
 		}
 	};
 
+	const getCarStatistics = async () => {
+		try {
+			const filter = { carsNumber: 10, topSpeed: 170 };
+			const cars = await carService.getCarStatistics(filter);
+			return cars;
+		} catch (error: unknown) {
+			let msg = 'Cannot get car statistics';
+			if (error instanceof Error) {
+				msg = error.message;
+			}
+
+			throw new Error(msg);
+		}
+	};
+
 	useEffect(() => {
 		window.scrollTo(0, 0);
 		loadCars();
@@ -96,5 +113,6 @@ export const useCars = (): UseCarsResult => {
 		setFilterBy,
 		onRemoveCarOptimistic,
 		isLoading,
+		getCarStatistics,
 	};
 };

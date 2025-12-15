@@ -1,19 +1,19 @@
-import { HomePage } from './pages/HomePage.tsx';
 import { CarIndex } from './pages/CarIndex.tsx';
 import { CarEdit } from './cmps/CarEdit.tsx';
+import { CarDetails } from './cmps/CarDetails.tsx';
+import { CarStatistics } from './cmps/CarStatistics.tsx';
 
 const routes = [
-	{
-		path: '/home',
-		component: <HomePage />,
-		label: 'Home 🏠',
-		shouldRender: true,
-	},
 	{
 		path: '/',
 		component: <CarIndex />,
 		label: 'Meet our Cars',
 		shouldRender: true,
+	},
+	{
+		path: 'car/:id',
+		component: <CarDetails />,
+		shouldRender: false,
 	},
 	{
 		path: 'car/add',
@@ -26,6 +26,12 @@ const routes = [
 		component: <CarEdit />,
 		label: 'Edit car',
 		shouldRender: false,
+	},
+	{
+		path: 'car/top-speed',
+		component: <CarStatistics />,
+		label: 'Car Statistics',
+		shouldRender: true,
 	},
 ];
 
